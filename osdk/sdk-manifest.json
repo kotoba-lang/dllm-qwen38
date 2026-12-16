@@ -1,0 +1,94 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.kotoba-lang-dllm-qwen38-v1",
+  "ontologyApiName": "kotobaLangDllmQwen38",
+  "ontologySha256": "72710f75f025d1847088b35b88ca03564ccb623083786f7f0b02f0a5027b385b",
+  "ontologyMetadataSha256": "593afaa8be6636e9b53977120e05c74e8973a13ff0ccda17942a9915ca694e28",
+  "sdkTreeSha256": "3e7081d1810ae63ed6487ad44bbb63866985b1c9699137330192b73db8a1092a",
+  "fileCount": 21,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "67417456dae566b35f89939c3edd66b383478c44613bfce6c9a6641b1b5eb544"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "349f8f5a9005fa5a38ea34b0a658716d639c70fdeb874e564bc67bc32cc964b8"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "3e426ef1cdff9e754a12599ff877065cfe14646a79ad1c4e69055c5bc4e40a50"
+    },
+    {
+      "path": "sdk/ontology/actions/flagUncertaintyDiagnostic.ts",
+      "sha256": "1f3b06ca1bf926037c69d416e9befac21f134e59eddea6d1aaeed74c3fe8cd78"
+    },
+    {
+      "path": "sdk/ontology/actions/promoteWeightSpaceProtocol.ts",
+      "sha256": "4c434e8b503b62275141d412b8ee6f7feb0e789ccfa163c412f02f0c773954a3"
+    },
+    {
+      "path": "sdk/ontology/actions/registerTrainingRun.ts",
+      "sha256": "176f08222c6df3ba6eae9f4d7df6a26e5231e965f4542223643362bcc5efbe5d"
+    },
+    {
+      "path": "sdk/ontology/actions/scoreEvaluationBenchmark.ts",
+      "sha256": "6e984789e488a1149adcbc92042e454022891927122262d83d6715d5deabbd13"
+    },
+    {
+      "path": "sdk/ontology/actions/validateEquivalenceReport.ts",
+      "sha256": "968c9cebff232e8382aabf47b5d6fc5fa4b4a143bc2da0f06a56e3a59bf42d9e"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "900aeb0b08acd3efdd01699acf1108252397d1afee5be61b12a0982e306b7764"
+    },
+    {
+      "path": "sdk/ontology/objects/CheckpointArtifact.ts",
+      "sha256": "63ecf7ecc73616d28bb60f096a0d030882ae917ef97c65ae4df9da11715e54dd"
+    },
+    {
+      "path": "sdk/ontology/objects/EquivalenceReport.ts",
+      "sha256": "1221b8a4fe6b5b3419cde3bca5f1e8a65be84b12ba676aeb6a65d61d08adf6fa"
+    },
+    {
+      "path": "sdk/ontology/objects/EvaluationBenchmark.ts",
+      "sha256": "e6cdab4e0f8f6b226099eb7e5ee16976a1dd037528e35c961110b961c9e0bcb8"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "397d328889690502fb7ea3782d4bea84bdd31603b34afc74fb877dfff61465ca"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "a428274c1ae4322d44acea73f2b491363e77e7b1d3af97b710ba029bf2de916d"
+    },
+    {
+      "path": "sdk/ontology/objects/TrainingRun.ts",
+      "sha256": "5a81252ac8a30a61434ed5c5217fc6a535918fa1f3086cac5569c5632e2ce8df"
+    },
+    {
+      "path": "sdk/ontology/objects/UncertaintyDiagnostic.ts",
+      "sha256": "8cfac13b7a21486a984667d0b80e1f985034a424f5f3a1b26c684b45a271f6f3"
+    },
+    {
+      "path": "sdk/ontology/objects/WeightSpaceProtocol.ts",
+      "sha256": "150327bd072fb1a9ce77f8eb52bc991b35e44617f4ce21c4c748a243d761718c"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

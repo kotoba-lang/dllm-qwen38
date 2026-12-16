@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for kotoba-lang/dllm-qwen38
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology kotoba.lang.dllmqwen38weightspace.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "kotoba-lang/dllm-qwen38")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 15257)
+    (:md/sha256 "9b32fcac6df4a193d6948dfb58a3b50e5a3f1597bd92edcda7d0eccf00d81b72"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "reports/20260921-step8000-decision-point.md")
+    (:md/role :doc)
+    (:md/bytes 6248)
+    (:md/sha256 "3661235b98a6aaed24606866895a056187d4649f14612d8ab8de4a2e5f918b03"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "tools/weight-space/README.md")
+    (:md/role :readme)
+    (:md/bytes 22871)
+    (:md/sha256 "b503a77b40c092001f490ea226f70f962851e209280ebc02ed796055488c3927"))
+
+)

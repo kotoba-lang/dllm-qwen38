@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for kotoba-lang/dllm-qwen38
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology kotoba.lang.dllmqwen38weightspace.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :confirmed)
+  (:as-of "2026-12-16")
+  (:authority "kotoba-lang/dllm-qwen38")
+  (:iri-base "https://itonami.cloud/ns/dllm-qwen38-weight-space#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :dllm-qwen38-weight-space/TrainingRun
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :dllm-qwen38-weight-space/runId)
+    (:required [:dllm-qwen38-weight-space/runId :dllm-qwen38-weight-space/modelSize :dllm-qwen38-weight-space/precision :dllm-qwen38-weight-space/blockSize :dllm-qwen38-weight-space/tokenCount :dllm-qwen38-weight-space/startedAt :dllm-qwen38-weight-space/completedAt :dllm-qwen38-weight-space/protocolId])
+    (:invariant "For every block b, the attention mask must satisfy: bidirectional within block AND causal access to clean prefix.")
+    (:meaning "Enforces that block-diffusion attention masks maintain complementary bidirectional structure within each block."))
+
+  (class :dllm-qwen38-weight-space/WeightSpaceProtocol
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :dllm-qwen38-weight-space/protocolId)
+    (:required [:dllm-qwen38-weight-space/protocolId :dllm-qwen38-weight-space/protocolName :dllm-qwen38-weight-space/targetModel :dllm-qwen38-weight-space/surgeryType :dllm-qwen38-weight-space/isReproducible :dllm-qwen38-weight-space/createdDate])
+    (:invariant "A surgery protocol must not modify base weights; all modifications are stored as delta tensors only.")
+    (:meaning "Defines the boundary between weight-space surgery operations and full-model training, preventing cross-contamination."))
+
+  (class :dllm-qwen38-weight-space/EquivalenceReport
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :dllm-qwen38-weight-space/reportId)
+    (:required [:dllm-qwen38-weight-space/reportId :dllm-qwen38-weight-space/referenceConfig :dllm-qwen38-weight-space/candidateConfig :dllm-qwen38-weight-space/maxAbsError :dllm-qwen38-weight-space/meanRelError :dllm-qwen38-weight-space/passThreshold :dllm-qwen38-weight-space/generatedAt :dllm-qwen38-weight-space/checkpointId])
+    (:invariant "maxAbsError < epsilon AND meanRelError < delta for all tokens in the evaluation window.")
+    (:meaning "Governs the numerical equivalence check between reference and candidate model configurations."))
+
+  (class :dllm-qwen38-weight-space/EvaluationBenchmark
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :dllm-qwen38-weight-space/benchmarkId)
+    (:required [:dllm-qwen38-weight-space/benchmarkId :dllm-qwen38-weight-space/taskSuite :dllm-qwen38-weight-space/split :dllm-qwen38-weight-space/accuracy :dllm-qwen38-weight-space/sampleCount :dllm-qwen38-weight-space/completedAt :dllm-qwen38-weight-space/runId])
+    (:invariant "A reentrant checkpoint must contain optimizer state, step counter, and RNG state in a single atomic save.")
+    (:meaning "Ensures that checkpoints saved during training can be resumed without state corruption."))
+
+  (class :dllm-qwen38-weight-space/UncertaintyDiagnostic
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :dllm-qwen38-weight-space/diagnosticId)
+    (:required [:dllm-qwen38-weight-space/diagnosticId :dllm-qwen38-weight-space/diagnosticType :dllm-qwen38-weight-space/entropyScore :dllm-qwen38-weight-space/deadlineExceeded :dllm-qwen38-weight-space/generatedAt :dllm-qwen38-weight-space/protocolId])
+    (:invariant "Each symbolic process step must complete within the configured deadline or be terminated with a diagnostic flag.")
+    (:meaning "Enforces time bounds on symbolic grader and process evaluation steps to prevent runaway computation."))
+
+  (class :dllm-qwen38-weight-space/CheckpointArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :dllm-qwen38-weight-space/checkpointId)
+    (:required [:dllm-qwen38-weight-space/checkpointId :dllm-qwen38-weight-space/stepCount :dllm-qwen38-weight-space/precision :dllm-qwen38-weight-space/isReentrant :dllm-qwen38-weight-space/savedAt :dllm-qwen38-weight-space/runId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A model checkpoint produced by a training run, stored in DataLad/B2 and referenced by experiments."))
+
+  (relation :dllm-qwen38-weight-space/runProducedCheckpoint
+    (:from :dllm-qwen38-weight-space/TrainingRun)
+    (:to :dllm-qwen38-weight-space/CheckpointArtifact)
+    (:foreign-key :dllm-qwen38-weight-space/runId))
+
+  (relation :dllm-qwen38-weight-space/protocolAppliedToRun
+    (:from :dllm-qwen38-weight-space/WeightSpaceProtocol)
+    (:to :dllm-qwen38-weight-space/TrainingRun)
+    (:foreign-key :dllm-qwen38-weight-space/protocolId))
+
+  (relation :dllm-qwen38-weight-space/runEvaluatedByBenchmark
+    (:from :dllm-qwen38-weight-space/TrainingRun)
+    (:to :dllm-qwen38-weight-space/EvaluationBenchmark)
+    (:foreign-key :dllm-qwen38-weight-space/runId))
+
+  (relation :dllm-qwen38-weight-space/checkpointComparedInEquivalence
+    (:from :dllm-qwen38-weight-space/CheckpointArtifact)
+    (:to :dllm-qwen38-weight-space/EquivalenceReport)
+    (:foreign-key :dllm-qwen38-weight-space/checkpointId))
+
+  (relation :dllm-qwen38-weight-space/protocolGeneratedDiagnostic
+    (:from :dllm-qwen38-weight-space/WeightSpaceProtocol)
+    (:to :dllm-qwen38-weight-space/UncertaintyDiagnostic)
+    (:foreign-key :dllm-qwen38-weight-space/protocolId))
+
+  (cross-relation :dllm-qwen38-weight-space/dllmQwen38WeightSpaceToRepositoryAnchor
+    (:from :dllm-qwen38-weight-space/TrainingRun)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :dllm-qwen38-weight-space/repositoryAnchorId))
+
+  (cross-relation :dllm-qwen38-weight-space/dllmQwen38WeightSpaceToCanonicalParent
+    (:from :dllm-qwen38-weight-space/TrainingRun)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :dllm-qwen38-weight-space/canonicalTargetId))
+
+  (action :dllm-qwen38-weight-space/register-training-run
+    (:target :dllm-qwen38-weight-space/TrainingRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new training run with model size, precision, and block-size metadata, linking it to a checkpoint upon completion."))
+
+  (action :dllm-qwen38-weight-space/promote-weight-space-protocol
+    (:target :dllm-qwen38-weight-space/WeightSpaceProtocol)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a weight-space protocol as reproducible after verification across multiple runs, enabling downstream experiment reuse."))
+
+  (action :dllm-qwen38-weight-space/validate-equivalence-report
+    (:target :dllm-qwen38-weight-space/EquivalenceReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-evaluate an equivalence report against the current pass/fail threshold and update the pass status."))
+
+  (action :dllm-qwen38-weight-space/score-evaluation-benchmark
+    (:target :dllm-qwen38-weight-space/EvaluationBenchmark)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record the accuracy and sample count for a completed benchmark run against a checkpoint."))
+
+  (action :dllm-qwen38-weight-space/flag-uncertainty-diagnostic
+    (:target :dllm-qwen38-weight-space/UncertaintyDiagnostic)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flag a diagnostic as indicating a failure-taxonomy event or resource-boundary violation requiring rollback."))
+
+)
